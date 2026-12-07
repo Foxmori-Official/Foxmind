@@ -9,7 +9,7 @@
   <body>
     <header class="masthead">
       <div class="wordmark"><img src="./icons/foxmind-48.png" width="28" height="28" alt="">Foxmind</div>
-      <button id="settings" type="button" class="quiet" data-msg="settings">Settings</button>
+      <button id="settings" type="button" class="quiet icon-button"><img src="./icons/ui/settings.png" width="28" height="28" alt=""><span data-msg="settings">Settings</span></button>
     </header>
     <main class="panel">
       <div class="page-heading">
@@ -18,7 +18,7 @@
         <div class="controls">
           <button id="summarizePage" type="button" class="primary" data-msg="summarizePage" disabled>Summarize page</button>
           <details id="exportMenu" class="export-menu" hidden>
-            <summary class="button" data-msg="exportPage">Export page</summary>
+            <summary class="button export-trigger"><img src="./icons/ui/export.png" width="24" height="24" alt=""><span data-msg="exportPage">Export page</span></summary>
             <div class="export-formats">
               <button type="button" data-export-format="html" data-msg="exportHtml" disabled>Save HTML</button>
               <button type="button" data-export-format="markdown" data-msg="exportMarkdown" disabled>Save Markdown</button>
@@ -29,9 +29,9 @@
         <p id="pageStatus" class="muted note" role="status" hidden></p>
         <p id="exportStatus" class="muted note" role="status" hidden></p>
       </div>
-      <section aria-labelledby="summaryHeading" class="card">
+      <section aria-labelledby="summaryHeading" class="card summary-card">
         <div class="section-top">
-          <h2 id="summaryHeading" data-msg="summary">Summary</h2>
+          <h2 id="summaryHeading" class="illustrated-heading"><img src="./icons/ui/summary.png" width="40" height="40" alt=""><span data-msg="summary">Summary</span></h2>
           <button id="summaryCopy" type="button" class="quiet compact" data-msg="copy" hidden>Copy</button>
         </div>
         <p id="summaryStatus" class="muted" role="status" data-msg="panelReady">Choose Summarize page to create a summary.</p>
@@ -46,12 +46,12 @@
           <button id="summaryRetry" type="button" data-msg="retry" hidden>Try again</button>
         </div>
       </section>
-      <section id="selectionSection" aria-labelledby="selectionHeading" class="card">
+      <section id="selectionSection" aria-labelledby="selectionHeading" class="panel-section">
         <div class="section-top">
-          <h2 id="selectionHeading" data-msg="selectionHeading">Selection</h2>
-          <button id="selection" type="button" data-msg="summarizeSelection" disabled>Summarize selection</button>
+          <h2 id="selectionHeading" class="illustrated-heading"><img src="./icons/ui/selection.png" width="40" height="40" alt=""><span data-msg="selectionHeading">Selection</span></h2>
         </div>
         <p id="selectionStatus" class="muted" role="status" data-msg="noSelection">Select some text on the page first.</p>
+        <div class="controls"><button id="selection" type="button" data-msg="summarizeSelection" disabled>Summarize selection</button></div>
         <p id="selectionSource" class="summary-source" hidden>
           <span data-msg="summarySource"></span>
           <a id="selectionLink" target="_blank" rel="noopener noreferrer"></a>
@@ -64,9 +64,9 @@
           <button id="selectionCopy" type="button" class="quiet" data-msg="copy" hidden>Copy</button>
         </div>
       </section>
-      <section id="resourceSection" aria-labelledby="resourceHeading" class="card" hidden>
+      <section id="resourceSection" aria-labelledby="resourceHeading" class="panel-section" hidden>
         <div class="section-top">
-          <h2 id="resourceHeading"><span data-msg="resources">Resources</span> <span id="resourceCount" class="count" hidden></span></h2>
+          <h2 id="resourceHeading" class="illustrated-heading"><img src="./icons/ui/resources.png" width="40" height="40" alt=""><span data-msg="resources">Resources</span> <span id="resourceCount" class="count" hidden></span></h2>
           <button id="refreshResources" type="button" class="quiet compact" data-msg="refresh">Refresh</button>
         </div>
         <p id="resourceStatus" class="muted" role="status" hidden></p>

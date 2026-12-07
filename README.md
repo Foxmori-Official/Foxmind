@@ -3,18 +3,22 @@
   <h1>Foxmind</h1>
   <p>在浏览器侧边栏总结网页和选中文字，保存摘要、导出网页，联动 Foxdown 下载资源</p>
   <p><a href="https://github.com/Foxmori-Official/Foxmind/releases/latest">下载安装包</a> · <a href="#快速安装">安装步骤</a> · <a href="docs/README.en.md">English</a></p>
+  <p><a href="https://chromewebstore.google.com/detail/mkegimjlnmfpekldpmibabhljacigkkk"><img src="https://raw.githubusercontent.com/Foxmori-Official/Foxdown/main/docs/assets/chrome-web-store-badge.png" alt="在 Chrome 应用商店安装 Foxmind" width="170" height="48"></a></p>
 </div>
 
 ## 快速安装
 
-1. 从发布附件下载并解压 foxmind-0.0.3.zip。[GitHub 最新发布](https://github.com/Foxmori-Official/Foxmind/releases/latest)
-2. 打开 Chrome 的 chrome://extensions 或 Edge 的 edge://extensions，开启开发者模式，点击「加载已解压的扩展程序」，选择包含 manifest.json 的文件夹。
-3. 按安装引导选择 AI 服务。使用狐森时，打开 [foxmori.com](https://foxmori.com/#models) 登录，返回后读取账户、选择套餐分组并获取密钥；也可填写主站已有的 API Key。使用第三方时，选择「自定义 AI 服务」并配置接口。
-4. 选择可用的对话模型，开启「网页内容授权」。将 Foxmind 固定到工具栏，打开普通网页后点击图标，再在侧边栏点击「总结当前页」。
+1. 在 [Chrome 应用商店](https://chromewebstore.google.com/detail/mkegimjlnmfpekldpmibabhljacigkkk)安装 Foxmind。手动安装时，从 [GitHub Releases](https://github.com/Foxmori-Official/Foxmind/releases/latest) 下载并解压 `foxmind-0.0.4.zip`，打开 Chrome 的 `chrome://extensions` 或 Edge 的 `edge://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」，选择包含 `manifest.json` 的文件夹。
+2. 按安装引导选择 AI 服务。使用狐森时，打开 [foxmori.com](https://foxmori.com/#models) 登录，返回后读取账户、选择套餐分组并获取密钥；也可填写主站已有的 API Key。使用第三方时，选择「自定义 AI 服务」并配置接口。
+3. 选择可用的对话模型，开启「网页内容授权」。将 Foxmind 固定到工具栏，打开普通网页后点击图标，再在侧边栏点击「总结当前页」。
 
 再次点击工具栏图标可关闭侧边栏。扩展声明最低支持 Chrome / Edge 116，当前版本使用 Chromium 自动验收。浏览器限制注入的页面无法提取正文，资源发现需要相应网站访问权限。
 
-升级时将新版文件复制到原扩展目录，在扩展管理页点击「重新加载」，再刷新已打开的网页。每个下载包的功能以对应版本的[发布说明](https://github.com/Foxmori-Official/Foxmind/releases)为准。
+手动安装升级时，将新版文件复制到原扩展目录，在扩展管理页点击「重新加载」，再刷新已打开的网页。每个下载包的功能以对应版本的[发布说明](https://github.com/Foxmori-Official/Foxmind/releases)为准。
+
+## 界面与图标
+
+界面沿用狐森官网的配色和字体配置，使用 Foxmind 原创黏土插画图标。设置页左侧为模型、账户与 Foxdown，右侧为可搜索的摘要存档；支持浅色和深色外观。图标随扩展本地打包，无需访问外部图标服务。
 
 ## 可以用它做什么
 

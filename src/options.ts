@@ -61,7 +61,6 @@ function renderAccount() {
   const label = account?.label || lastAccount || settings.credential?.label
   accountLabel.hidden = !label
   accountLabel.textContent = label ?? ''
-  el('accountAvatar').textContent = label ? (Array.from(label)[0] || 'F').toUpperCase() : 'F'
   el('accountState').textContent = t(account ? 'currentAccount' : label ? 'lastAccount' : 'noAccount')
   el('accountGroups').hidden = !account?.groups.length
   const previous = groups.value

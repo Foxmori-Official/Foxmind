@@ -256,6 +256,11 @@ async function generate(panel: SummaryPanel) {
 function makeResourceRow(name: string, meta: string, action: HTMLElement): HTMLElement {
   const row = document.createElement('li')
   row.className = 'resource-row'
+  const icon = document.createElement('img')
+  icon.className = 'resource-icon'
+  icon.src = './icons/ui/' + (/^(?:AVIF|GIF|JPE?G|PNG|SVG|WEBP) ·/.test(meta) ? 'image' : 'document') + '.png'
+  icon.alt = ''
+  icon.width = icon.height = 32
   const contents = document.createElement('div')
   const title = document.createElement('div')
   title.className = 'resource-name'
@@ -265,7 +270,7 @@ function makeResourceRow(name: string, meta: string, action: HTMLElement): HTMLE
   details.className = 'resource-meta'
   details.textContent = meta
   contents.append(title, details)
-  row.append(contents, action)
+  row.append(icon, contents, action)
   return row
 }
 

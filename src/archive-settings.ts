@@ -57,12 +57,11 @@ export async function initializeSummaryArchiveSettings() {
     row.className = 'archive-item'
     row.type = 'button'
     row.setAttribute('aria-haspopup', 'dialog')
-    const icon = document.createElement('span')
+    const icon = document.createElement('img')
     icon.className = 'archive-item-icon'
-    icon.setAttribute('aria-hidden', 'true')
-    const glyph = document.createElement('span')
-    glyph.className = 'archive-glyph'
-    icon.append(glyph)
+    icon.src = './icons/ui/archive.png'
+    icon.alt = ''
+    icon.width = icon.height = 36
     const text = document.createElement('span')
     const title = document.createElement('span')
     title.className = 'archive-item-title'

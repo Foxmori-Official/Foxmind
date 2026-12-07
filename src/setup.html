@@ -19,6 +19,7 @@
 
   <main class="settings-body">
     <header id="setupIntroGroup" class="setup-intro" hidden>
+      <img class="setup-illustration" src="./icons/ui/summary.png" width="88" height="88" alt="">
       <h1 id="setupTitle" data-msg="welcome"></h1>
       <p class="muted" data-msg="setupIntro"></p>
     </header>
@@ -33,7 +34,8 @@
       <div class="settings-preferences">
         <div class="account-model-group" data-step="0" hidden>
           <section class="card settings-card provider-settings" aria-labelledby="providerHeading">
-            <label id="providerHeading" for="aiProvider" data-msg="aiProvider"></label>
+            <h2 id="providerHeading" class="illustrated-heading"><img src="./icons/ui/model.png" width="40" height="40" alt=""><span data-msg="modelAndAccount"></span></h2>
+            <label for="aiProvider" data-msg="aiProvider"></label>
             <select id="aiProvider">
               <option value="foxmori" data-msg="foxmoriProvider"></option>
               <option value="custom" data-msg="customProvider"></option>
@@ -49,7 +51,7 @@
             </header>
 
             <div class="account-row">
-              <div id="accountAvatar" class="account-avatar" aria-hidden="true">F</div>
+              <img class="account-avatar" src="./icons/ui/account.png" width="40" height="40" alt="">
               <div class="account-name-block">
                 <p id="accountState" class="muted"></p>
                 <p id="accountLabel" class="identity" hidden></p>
@@ -151,7 +153,7 @@
         <section class="card settings-card" data-step="1" aria-labelledby="serverHeading" hidden>
           <header class="settings-card-top">
             <div>
-              <h2 id="serverHeading" data-msg="connectFoxdown"></h2>
+              <h2 id="serverHeading" class="illustrated-heading"><img src="./icons/ui/foxdown.png" width="40" height="40" alt=""><span data-msg="connectFoxdown"></span></h2>
               <p class="muted" data-msg="serverHint"></p>
             </div>
             <p id="serverBadge" class="connection-badge"></p>
@@ -177,19 +179,20 @@
       <section id="summaryArchiveSettings" class="card settings-card archive-card" aria-labelledby="archiveHeading" hidden>
         <header class="settings-card-top">
           <div class="archive-heading">
-            <h2 id="archiveHeading" data-msg="summaryArchive"></h2>
+            <h2 id="archiveHeading" class="illustrated-heading"><img src="./icons/ui/archive.png" width="40" height="40" alt=""><span data-msg="summaryArchive"></span></h2>
             <span id="archiveCount" class="archive-count" aria-live="polite" hidden></span>
           </div>
           <button id="clearArchive" type="button" class="quiet archive-remove" data-msg="clearArchive" disabled></button>
         </header>
+        <p class="muted archive-scope" data-msg="archiveLocalHint"></p>
         <div class="archive-search">
-          <span class="search-icon" aria-hidden="true"></span>
+          <img class="search-icon" src="./icons/ui/search.png" width="26" height="26" alt="">
           <input id="archiveSearch" type="search" data-msg-aria="archiveSearchLabel" autocomplete="off" spellcheck="false">
         </div>
         <p id="privateArchiveNotice" class="muted note" data-msg="privateArchiveHint" hidden></p>
         <p id="archiveStatus" class="muted note" role="status" hidden></p>
         <div id="archiveEmpty" class="archive-empty" hidden>
-          <div class="archive-empty-icon" aria-hidden="true"><span class="archive-glyph"></span></div>
+          <img class="archive-empty-icon" src="./icons/ui/archive.png" width="72" height="72" alt="">
           <p id="archiveEmptyTitle" class="identity" data-msg="archiveEmpty"></p>
           <p id="archiveEmptyHint" class="muted" data-msg="archiveEmptyHint"></p>
         </div>

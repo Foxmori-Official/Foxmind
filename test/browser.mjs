@@ -274,6 +274,12 @@ try {
   const layout = await guide.locator('.settings-body').boundingBox()
   const contentWidth = await guide.evaluate(() => document.documentElement.clientWidth)
   assert.ok(Math.abs(layout.x + layout.width / 2 - contentWidth / 2) < 2)
+  if (process.env.FOXMIND_SCREENSHOT_DIR) {
+    await mkdir(process.env.FOXMIND_SCREENSHOT_DIR, { recursive: true })
+    await guide.evaluate(async () => { await Promise.all([...document.images].map(image => image.decode())) })
+    await guide.evaluate(() => window.scrollTo(0, 0))
+    await guide.screenshot({ path: join(process.env.FOXMIND_SCREENSHOT_DIR, 'onboarding-zh-CN.png') })
+  }
   await guide.locator('#later').click()
   await guide.locator('#finish').click()
   await options.bringToFront()
@@ -429,6 +435,12 @@ try {
   await eventually(() => evaluate('!document.querySelector("#summarizePage").disabled && document.querySelector("#summaryConfigure").hidden'), 'summary available after granting permission')
   await evaluate('document.querySelector("#summarizePage").click()')
   await eventually(() => evaluate('document.querySelector("#summaryResult .overview")?.textContent.includes("Native trees")'), 'explicit summary in native side panel')
+  assert.equal(await evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth'), true, 'native side panel fits its available width')
+  if (process.env.FOXMIND_SCREENSHOT_DIR) {
+    await evaluate('Promise.all([...document.images].map(image => image.decode()))')
+    const screenshot = await protocol.send('Page.captureScreenshot', { format: 'png' }, sessionId)
+    await writeFile(join(process.env.FOXMIND_SCREENSHOT_DIR, 'sidepanel-en.png'), Buffer.from(screenshot.data, 'base64'))
+  }
   await clickToolbar()
   await eventually(async () => !await findPanel(), 'second toolbar click closes the side panel')
   await clickToolbar()
@@ -705,6 +717,35 @@ try {
   await reopened.getByRole('dialog').waitFor()
   assert.match(await reopened.locator('#archiveReadBody .overview').textContent(), /Volunteers recorded/)
   console.log('Archive remains readable after restarting the browser')
+  await reopened.locator('#archiveReader button[type="submit"]').click()
+  const screenshotDirectory = process.env.FOXMIND_SCREENSHOT_DIR
+  if (screenshotDirectory) await mkdir(screenshotDirectory, { recursive: true })
+  for (const locale of ['zh-CN', 'en']) {
+    await reopened.locator('#uiLocale').selectOption(locale)
+    await reopened.locator('#archiveEntries .archive-item').first().waitFor()
+    for (const colorScheme of ['light', 'dark']) {
+      await reopened.emulateMedia({ colorScheme })
+      for (const width of [1280, 320]) {
+        await reopened.setViewportSize({ width, height: 1000 })
+        const layout = await reopened.evaluate(async () => {
+          await Promise.all([...document.images].map(image => image.decode()))
+          return {
+            fits: document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+            titleFont: getComputedStyle(document.querySelector('#providerHeading')).fontFamily,
+            height: document.documentElement.scrollHeight,
+          }
+        })
+        assert.ok(layout.fits, locale + ' ' + colorScheme + ' settings fit ' + width + 'px')
+        assert.match(layout.titleFont, /Yuanti SC/)
+        if (screenshotDirectory) {
+          await reopened.setViewportSize({ width, height: layout.height })
+          await reopened.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+          await reopened.screenshot({ path: join(screenshotDirectory, 'settings-' + locale + '-' + colorScheme + '-' + width + '.png') })
+        }
+      }
+    }
+  }
+  console.log('Original icons load locally; website fonts and bilingual light/dark settings fit desktop and 320px widths')
 } finally {
   protocol?.close()
   await context?.close()

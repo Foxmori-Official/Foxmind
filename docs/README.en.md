@@ -3,16 +3,22 @@
   <h1>Foxmind</h1>
   <p>Summarize pages and selections, revisit local summaries, export pages and send resources to Foxdown</p>
   <p><a href="https://github.com/Foxmori-Official/Foxmind/releases/latest">Download</a> · <a href="../README.md">简体中文</a></p>
+  <p><a href="https://chromewebstore.google.com/detail/mkegimjlnmfpekldpmibabhljacigkkk"><img src="https://raw.githubusercontent.com/Foxmori-Official/Foxdown/main/docs/assets/chrome-web-store-badge.png" alt="Install Foxmind from the Chrome Web Store" width="170" height="48"></a></p>
 </div>
 
 ## Quick install
 
-1. Download and extract foxmind-0.0.3.zip from [Releases](https://github.com/Foxmori-Official/Foxmind/releases/latest).
-2. Open chrome://extensions or edge://extensions, enable Developer mode and load the folder containing manifest.json with **Load unpacked**.
-3. Choose an AI service. For Foxmori, sign in at [foxmori.com](https://foxmori.com/#models), read your account and obtain a key, or enter an existing Foxmori key. For another provider, select Custom AI service.
-4. Choose a chat model and enable page content permission. Pin Foxmind, open a webpage, click its icon and choose **Summarize page**.
+1. Install Foxmind from the [Chrome Web Store](https://chromewebstore.google.com/detail/mkegimjlnmfpekldpmibabhljacigkkk). To install manually, download and extract `foxmind-0.0.4.zip` from [GitHub Releases](https://github.com/Foxmori-Official/Foxmind/releases/latest). Open `chrome://extensions` or `edge://extensions`, enable **Developer mode**, select **Load unpacked**, and choose the folder containing `manifest.json`.
+2. Choose an AI service. For Foxmori, sign in at [foxmori.com](https://foxmori.com/#models), read your account and obtain a key, or enter an existing Foxmori key. For another provider, select Custom AI service.
+3. Choose a chat model and enable page content permission. Pin Foxmind, open a webpage, click its icon and choose **Summarize page**.
 
 Click the toolbar icon again to close the panel. The manifest requires Chrome / Edge 116 or later. Automated browser acceptance uses Chromium.
+
+For manual upgrades, replace the files in the original extension folder, reload the extension and refresh open pages. See the corresponding [release notes](https://github.com/Foxmori-Official/Foxmind/releases) for features in a downloaded build.
+
+## Interface
+
+Foxmind follows the Foxmori website’s palette and font stacks, with original clay illustration icons bundled locally. Settings place model, account and Foxdown controls on the left and the searchable archive on the right, with light and dark appearance support.
 
 ## Features
 

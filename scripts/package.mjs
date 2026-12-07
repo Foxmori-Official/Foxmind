@@ -11,6 +11,9 @@ assert.equal(manifest.name, 'Foxmind')
 for (const file of ['background.js', 'sidepanel.js', 'page.js', 'options.html', 'onboarding.html', 'icons/foxmind-128.png']) {
   assert.ok((await readFile('dist/' + file)).length, file)
 }
+for (const name of ['summary', 'selection', 'resources', 'archive', 'model', 'account', 'foxdown', 'settings', 'export', 'search', 'image', 'document']) {
+  assert.ok((await readFile('dist/icons/ui/' + name + '.png')).length, name)
+}
 await mkdir('release', { recursive: true })
 const name = 'foxmind-' + pkg.version + '.zip'
 const destination = resolve('release', name)
